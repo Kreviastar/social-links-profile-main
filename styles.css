@@ -1,0 +1,130 @@
+* {
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+    box-sizing: border-box; /* fixed typo: "border-boxs" → "border-box" */
+}
+
+body {
+    background-color: hsl(0, 0%, 8%);
+    font-family: 'Krevia', sans-serif;
+    min-height: 100vh; /* replaced fixed 1020px */
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 2rem 1rem;
+}
+
+@font-face {
+    font-family: 'Krevia';
+    src: url('./assets/fonts/Inter-VariableFont_slnt,wght.ttf') format('truetype');
+    font-style: normal;
+}
+
+.container {
+    margin: 0 auto;
+    width: min(90%, 480px); /* responsive max-width instead of fixed % */
+    display: flex;
+    justify-content: center;
+}
+
+.profile_container {
+    width: 100%;
+    max-width: 400px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    border-radius: 20px;
+    margin-top: 2rem;
+    background-color: hsl(0, 0%, 12%);
+    /* removed fixed height and top — let content drive the height */
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.profile-info > img {
+    width: clamp(100px, 30vw, 150px); /* scales smoothly */
+    aspect-ratio: 1;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.profile-top {
+    line-height: 2rem;
+}
+
+.profile-top > h1 {
+    color: hsl(0, 0%, 100%);
+    font-weight: bold;
+    border: none;
+    outline: none;
+    letter-spacing: 3px;
+    font-size: clamp(1.2rem, 4vw, 1.6rem);
+}
+
+.location {
+    color: hsl(75, 94%, 57%);
+}
+
+h3 {
+    color: aliceblue;
+    font-size: clamp(13px, 3vw, 15px);
+}
+
+.profile-socials {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    width: 100%;
+    align-items: center;
+    /* removed position: relative and bottom offset */
+}
+
+li {
+    color: hsl(0, 0%, 100%);
+    background-color: hsl(0, 0%, 20%);
+    border-radius: 10px;
+    width: min(300px, 100%); /* won't overflow on small screens */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 2.5rem;
+    padding: 0.1rem;
+    transition: background-color 0.2s ease;
+}
+
+li:hover {
+    background-color: hsl(0, 0%, 28%);
+}
+
+li > a {
+    color: hsl(0, 100%, 99%);
+    text-decoration: none;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Small phones */
+@media (max-width: 360px) {
+    .profile_container {
+        border-radius: 14px;
+        padding: 2rem 1rem;
+    }
+
+    .profile-top > h1 {
+        letter-spacing: 1.5px;
+    }
+}
